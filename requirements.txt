@@ -1,0 +1,9 @@
+# Use python lianmo.py setup to install a matching PyTorch build first.
+torch==2.7.1
+transformers==4.55.4
+peft==0.17.1
+accelerate==1.10.1
+safetensors==0.5.3
+huggingface-hub==0.34.4
+tokenizers==0.21.4
+numpy==2.2.6
