@@ -89,37 +89,6 @@ py -3.11 lianmo.py chat --device cuda --question "七个人都说好用，能不
 
 **跨电脑迁移**时，代码用 GitHub 同步。个人项目用「版本 → 导出项目」单独转移，已训练权重私下复制整个版本目录到另一台机器的 `runs/`。保留对应底座及同版本依赖。浏览器里的知识库、投票、聊天状态不会随源码自动同步，另行导出需要的报告。不要复制虚拟环境。
 
-## 发布到 GitHub
-
-用 GitHub 在自己的账户创建一个空仓库，例如 `LianMo`。本地打开解压后的项目根目录，先检查有没有私人内容。GitHub 仓库首页应直接显示本文件和 `LianMo.bat`。建议用 Git 保留忽略规则和工作流。
-
-```shell
-git init -b main
-git add .
-git status --short
-git diff --cached --stat
-```
-
-确认暂存内容只有要公开的源码、文档和示例。将下面的 `YOUR_USERNAME` 换成自己的账号，仓库名与远端一致。已存在历史提交的仓库请按自己的分支流程合并。
-
-```shell
-git commit -m "Add LianMo Qwen SFT workbench"
-git remote add origin https://github.com/YOUR_USERNAME/LianMo.git
-git push -u origin main
-```
-
-在 Windows 上可以用 GitHub 的 **Code → Download ZIP**，解压后双击启动器。也可以克隆源码。
-
-```powershell
-git clone https://github.com/YOUR_USERNAME/LianMo.git
-cd LianMo
-.\LianMo.bat
-```
-
-只想通过网页上传时，上传解压后 `LianMo` 文件夹里的内容。检查是否漏掉隐藏的 `.gitignore`、`.gitattributes` 和 `.github`。单独上传压缩包会让仓库无法直接浏览代码。
-
-**隐私提醒**　忽略规则覆盖 `.venv/`、`runs/`、`private/`、`models/`、`kb/`、常见权重与导出文件。示例文件、网页、源码和普通 Markdown 仍可被 Git 跟踪。不要用私人数据覆盖 `examples/`，也不要提交带运行输出的示例笔记本。修改示例后重新构建会把内容写进公开网页。只使用已获授权和脱敏的资料。公开前自行决定代码许可，底座遵循各自模型页面的条款。
-
 ## 工程测试
 
 无需下载模型即可运行基础测试。Node.js 仅开发测试使用，运行工作台不需要 Node.js。
